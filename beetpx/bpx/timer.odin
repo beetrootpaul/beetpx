@@ -17,7 +17,6 @@ Timer :: struct {
 	_force_finished: bool,
 }
 
-// TODO: _sprite_
 // TODO: tests for `timer_make`?
 //
 // Makes a timer that finishes after a specific number of ticks.

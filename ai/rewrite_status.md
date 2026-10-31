@@ -8,21 +8,22 @@ A snapshot of where the Odin rewrite stands, recording only what the code does
 not say on its own: intent, reasons, known problems, and verification status.
 The intended direction is in `rewrite_braindump.md`, a non-binding draft.
 
-Last updated: 2026-10-25.
+Last updated: 2026-12-27.
 
 ## Summary
 
 A canvas runs on the web (`js_wasm32`, Canvas2D) and on macOS (SDL3).
 A fixed-timestep loop calls the game's tick and draw callbacks. Each game
-picks the canvas size (64, 128, or 256 px square) and the tick rate (30 or
-60 Hz) in its `start` call. Drawing covers clearing the canvas, pixels,
-rectangles, and filled rectangles, all offset by a camera position. A tick
-counter and a first version of a timer built on it exist, but nothing uses
-the timer yet. Input covers four direction buttons, bound to the arrow keys
-only, which games poll with `pressed` and `just_pressed`. There is no audio,
-sprites or other assets, text, persistence, or CLI yet. Only `u_ping_pong`,
-`u_round`, and the button state have tests. PICO-8 is the only built-in
-palette.
+picks the canvas size (64, 128, or 256 px square), the tick rate (30 or
+60 Hz), and an optional list of PNG assets to load in its `start` call.
+Drawing covers clearing the canvas, plus pixels, rectangles, filled
+rectangles, and sprites from loaded PNG images, offset by a camera position.
+A tick counter and a first version of a timer built on it exist, but nothing
+uses the timer yet. Input covers four direction buttons, bound to the arrow
+keys only, which games poll with `pressed` and `just_pressed`. There is no
+audio, text, persistence, CLI, or support for assets other than PNG images
+yet. Only `u_ping_pong`, `u_round`, and the button state have tests. PICO-8
+is the only built-in palette.
 
 Runtime behavior is verified only when the user runs the scripts.
 
@@ -96,6 +97,9 @@ for `js_wasm32` of a package whose test file imports `core:testing`.
   `core:testing` does not compile there. `odin check` skips `#+test` files,
   and a test build cannot be linked for another target, so `scripts/test.sh`
   lints them while building them, instead of `scripts/check.sh`.
+- `bpxd.sprite` clips against the left and top edges of the canvas from the
+  wrong source offset, and does not check whether the sprite region stays
+  inside the image bounds.
 
 ## Temporary shortcuts
 
@@ -113,15 +117,22 @@ for `js_wasm32` of a package whose test file imports `core:testing`.
 - The SDL3 calls have not been checked against the SDL3 docs yet.
 - On macOS, the initial window size is based on the primary display, not
   the one the window opens on. Not yet verified by running it.
+- `bpxd.sprite` ignores PNG alpha and draws all sprite pixels opaque.
+- Asset loading has no loading indicator or error screen: macOS reads assets
+  synchronously from the executable directory while the web fetches them
+  asynchronously, and `examples/run.sh` copies a shared `examples/assets/`
+  directory next to every example build.
+- `context.temp_allocator` is never reset (currently used when loading assets
+  on macOS).
 
 Smaller open questions are left as `TODO`s in the code.
 
 ## Not started
 
 The `O`, `X`, and `Menu` buttons, key remapping, input other than the
-keyboard, sprites and assets, text, audio, persistence, clipping regions,
-pause and debug features, tests of drawing, the camera, and the timer, the
-CLI, native hot reload, and Linux and Windows builds.
+keyboard, assets other than PNG images, text, audio, persistence, clipping
+regions, pause and debug features, tests of drawing, the camera, the timer,
+and assets, the CLI, native hot reload, and Linux and Windows builds.
 
 ## Next steps
 

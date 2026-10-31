@@ -11,6 +11,8 @@ Small "games" that show how to use BeetPx, one per directory:
   palette.
 - [shapes](shapes/main.odin) - Draws each of the basic shapes: a pixel, a
   rectangle, and a filled rectangle.
+- [sprites](sprites/main.odin) - Loads an image asset in `bpx.start` and
+  draws part of it using `bpx.Sprite` and `bpxd.sprite`.
 
 ## Running an example
 

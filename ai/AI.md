@@ -137,22 +137,23 @@ The repository layout:
 
 - `beetpx/` - the engine; the root of the `beetpx` collection. Each
   subdirectory is a package:
-  - `bpx/` - the main API: the game loop, the platforms, colors, palettes,
-    and utils. Games import it as `import "beetpx:bpx"`.
+  - `bpx/` - the main API: the game loop, the platforms, input, assets,
+    sprites, timers, colors, palettes, and utils. Games import it as
+    `import "beetpx:bpx"`.
   - `bpxd/` - the drawing API, used from `on_draw`. Games import it as
     `import "beetpx:bpxd"`.
   - `internal/` - shared state and types (e.g. the canvas) that games are not
     meant to use.
   - `beetpx.js` - the JavaScript half of the web platform.
-- `examples/` - example games, one per directory (e.g. `basic/`), the
-  `index.html` that hosts the web build, the scripts that check, format, and
-  run them, and a `README.md` that lists the examples and explains how to run
-  them. When you add, rename, or remove an example, update the `examples`
-  list in each of the scripts. The list in `examples/README.md` waits, like
-  any other Markdown file, until the user asks for it to be updated. Each
-  entry there links to the example's main file with the directory name as the
-  link label, followed by a one- or two-sentence description of what the
-  example shows.
+- `examples/` - example games, one per directory (e.g. `basic/`), the shared
+  `assets/` directory, the `index.html` that hosts the web build, the scripts
+  that check, format, and run them, and a `README.md` that lists the examples
+  and explains how to run them. When you add, rename, or remove an example,
+  update the `examples` list in each of the scripts. The list in
+  `examples/README.md` waits, like any other Markdown file, until the user
+  asks for it to be updated. Each entry there links to the example's main file
+  with the directory name as the link label, followed by a one- or
+  two-sentence description of what the example shows.
 - `scripts/` - scripts that check, test, and format `beetpx/`, and print the
   docs of its public API.
 - `ai/` - this file, `rewrite_status.md` (see above), and
@@ -170,12 +171,13 @@ The repository layout:
 - `odin` is already on PATH (homebrew, `dev-2026-09`). Games run on the web
   (`js_wasm32`) and on macOS (`darwin_arm64`). `scripts/check.sh` also
   type-checks `linux_amd64` and `windows_amd64`.
-- `ols` (language server) and `odinfmt` (formatter) are used through the
-  `danielgavin.ols` VS Code extension, which bundles its own binaries. They are
-  **not** on PATH, so do not invoke them from the shell. Their configuration is
-  checked in at the repo root: `ols.json` (registers the `beetpx`
-  collection) and `odinfmt.json` (80-column lines, LF line endings). Write Odin
-  code that already conforms to those settings.
+- `ols` (language server) and `odinfmt` (formatter) are on PATH and are also
+  used through the `danielgavin.ols` VS Code extension. `scripts/format.sh`
+  and `examples/format_all.sh` run `odinfmt` from PATH (tell the user to run
+  them, as with the other scripts). Their configuration is checked in at the
+  repo root: `ols.json` (registers the `beetpx` collection) and `odinfmt.json`
+  (80-column lines, LF line endings). Write Odin code that already conforms to
+  those settings.
 - Shared editor settings live in `beetpx.code-workspace`. `.vscode/` is
   gitignored and meant for personal, untracked settings, so do not put shared
   configuration there.
